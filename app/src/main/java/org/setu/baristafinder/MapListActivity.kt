@@ -1,20 +1,128 @@
 package org.setu.baristafinder
 
+import android.net.Uri
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.util.GeoPoint
+import org.osmdroid.views.MapView
+import org.osmdroid.views.overlay.Marker
+import org.osmdroid.views.overlay.CopyrightOverlay
+import org.setu.baristafinder.models.BaristaModel
 
 class MapListActivity : AppCompatActivity() {
+    private lateinit var mapView: MapView
+
+    private lateinit var txtTitle: TextView
+    private lateinit var txtDescription: TextView
+    private lateinit var imgPlace: ImageView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_map_list)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        // Initialise views
+        mapView = findViewById(R.id.mapList)
+        txtTitle = findViewById(R.id.mapTitleText)
+        txtDescription = findViewById(R.id.mapDescText)
+        imgPlace = findViewById(R.id.mapImageView)
+
+        // Configure OpenStreetMap
+        mapView.setTileSource(TileSourceFactory.MAPNIK)
+        mapView.setMultiTouchControls(true)
+
+        // Show map attribution
+        mapView.overlays.add(CopyrightOverlay(this))
+
+        // Load placemarks
+        loadMarkers()
+    }
+
+    private fun loadMarkers() {
+
+        val baristas = AppData.baristaStore.findAll()
+
+        baristas.forEach { barista ->
+
+            val position = GeoPoint(
+                barista.x,
+                barista.y
+            )
+
+            val marker = Marker(mapView)
+
+            marker.position = position
+            marker.title = barista.name
+            marker.snippet = barista.address
+
+            marker.setAnchor(
+                Marker.ANCHOR_CENTER,
+                Marker.ANCHOR_BOTTOM
+            )
+
+            // Handle marker selection
+            marker.setOnMarkerClickListener { clickedMarker, _ ->
+
+                displayPlace(barista)
+
+                // Return true to consume the click
+                true
+            }
+
+            mapView.overlays.add(marker)
+        }
+
+        // Centre map on first placemark
+        baristas.firstOrNull()?.let { first ->
+
+            mapView.controller.setZoom(12.0)
+
+            mapView.controller.setCenter(
+                GeoPoint(first.x, first.y)
+            )
+        }
+
+        mapView.invalidate()
+    }
+
+    private fun displayPlace(barista: BaristaModel) {
+
+        txtTitle.text = barista.name
+
+        txtDescription.text = barista.address
+
+        if (barista.imageUri != null) {
+            imgPlace.setImageURI(
+                Uri.parse(barista.imageUri)
+            )
+        } else {
+            imgPlace.setImageDrawable(null)
         }
     }
+
+    override fun onResume() {
+        super.onResume()
+        mapView.onResume()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        mapView.onPause()
+    }
+
+    override fun onDestroy() {
+        mapView.onDetach()
+        super.onDestroy()
+    }
+
+    override fun onLowMemory() {
+        super.onLowMemory()
+
+        mapView.tileProvider.clearTileCache()
+        mapView.invalidate()
+    }
 }
+

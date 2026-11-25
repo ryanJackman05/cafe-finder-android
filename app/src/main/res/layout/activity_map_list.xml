@@ -7,4 +7,46 @@
     android:layout_height="match_parent"
     tools:context=".MapListActivity">
 
+    <org.osmdroid.views.MapView
+        android:id="@+id/mapList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/mapNavBar">
+
+        <TextView
+            android:id="@+id/mapTitleText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Barista title"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/mapDescText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Barista address" />
+
+        <ImageView
+            android:id="@+id/mapImageView"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:maxHeight="180dp"
+            app:srcCompat="@drawable/ic_launcher_foreground"/>
+    </LinearLayout>
+
+    <include
+        layout="@layout/nav_bar"
+        android:id="@+id/mapNavBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="@+id/mapList" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
