@@ -22,14 +22,14 @@
         app:layout_constraintBottom_toTopOf="@+id/mapNavBar">
 
         <TextView
-            android:id="@+id/mapTitleText"
+            android:id="@+id/mapNameText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Barista title"
             android:textSize="24sp" />
 
         <TextView
-            android:id="@+id/mapDescText"
+            android:id="@+id/mapInfoText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Barista address" />

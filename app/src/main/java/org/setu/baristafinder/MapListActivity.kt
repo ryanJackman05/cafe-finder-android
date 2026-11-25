@@ -16,8 +16,8 @@ import org.setu.baristafinder.models.BaristaModel
 class MapListActivity : AppCompatActivity() {
     private lateinit var mapView: MapView
 
-    private lateinit var txtTitle: TextView
-    private lateinit var txtDescription: TextView
+    private lateinit var txtName: TextView
+    private lateinit var txtInfo: TextView // may be updated with real desc (not address) later
     private lateinit var imgPlace: ImageView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,8 +26,8 @@ class MapListActivity : AppCompatActivity() {
 
         // Initialise views
         mapView = findViewById(R.id.mapList)
-        txtTitle = findViewById(R.id.mapTitleText)
-        txtDescription = findViewById(R.id.mapDescText)
+        txtName = findViewById(R.id.mapNameText)
+        txtInfo = findViewById(R.id.mapInfoText)
         imgPlace = findViewById(R.id.mapImageView)
 
         // Configure OpenStreetMap
@@ -52,7 +52,7 @@ class MapListActivity : AppCompatActivity() {
                 barista.y
             )
 
-            val marker = Marker(mapView)
+            val marker = Marker(mapView) //osm.Marker
 
             marker.position = position
             marker.title = barista.name
@@ -67,7 +67,6 @@ class MapListActivity : AppCompatActivity() {
             marker.setOnMarkerClickListener { clickedMarker, _ ->
 
                 displayPlace(barista)
-
                 // Return true to consume the click
                 true
             }
@@ -90,9 +89,8 @@ class MapListActivity : AppCompatActivity() {
 
     private fun displayPlace(barista: BaristaModel) {
 
-        txtTitle.text = barista.name
-
-        txtDescription.text = barista.address
+        txtName.text = barista.name
+        txtInfo.text = barista.address
 
         if (barista.imageUri != null) {
             imgPlace.setImageURI(
