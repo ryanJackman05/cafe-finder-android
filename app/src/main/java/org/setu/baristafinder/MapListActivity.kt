@@ -7,12 +7,18 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.CopyrightOverlay
 import org.setu.baristafinder.models.BaristaModel
 
+// consts for map logic
+private val DEFAULT_CENTER = GeoPoint(53.35, -7.7) // centre of Ireland
+private val DEFAULT_ZOOM = 7.0
+private val SINGLE_MARKER_ZOOM = 15.0
+private val FIT_PADDING_PX = 100
 class MapListActivity : AppCompatActivity() {
     private lateinit var mapView: MapView
 
@@ -45,6 +51,17 @@ class MapListActivity : AppCompatActivity() {
 
         val baristas = AppData.baristaStore.findAll()
 
+        // Nothing saved yet: show a default view and placeholder text, no markers
+        if (baristas.isEmpty()) {
+            mapView.controller.setZoom(DEFAULT_ZOOM)
+            mapView.controller.setCenter(DEFAULT_CENTER)
+            txtName.text = "No baristas saved"
+            txtInfo.text = "Add a barista to see it on the map" // todo check if should be replaced with string.xml declaration or equivalent
+            imgPlace.setImageDrawable(null)
+            mapView.invalidate()
+            return
+        }
+
         baristas.forEach { barista ->
 
             val position = GeoPoint(
@@ -74,14 +91,19 @@ class MapListActivity : AppCompatActivity() {
             mapView.overlays.add(marker)
         }
 
-        // Centre map on first placemark
-        baristas.firstOrNull()?.let { first ->
+        // grab map
+        val points = baristas.map { GeoPoint(it.x, it.y) }
 
-            mapView.controller.setZoom(12.0)
+        if (points.distinct().size == 1) {
+            // prevent map trying to fit to a 0x0 box
+            mapView.controller.setZoom(SINGLE_MARKER_ZOOM)
+            mapView.controller.setCenter(points.first())
+        } else {
 
-            mapView.controller.setCenter(
-                GeoPoint(first.x, first.y)
-            )
+            val box = BoundingBox.fromGeoPointsSafe(points) // method suggested by Claude AI
+            mapView.addOnFirstLayoutListener { _, _, _, _, _ -> // _ unused parameter placeholder
+                mapView.zoomToBoundingBox(box, false, FIT_PADDING_PX)
+            }
         }
 
         mapView.invalidate()
