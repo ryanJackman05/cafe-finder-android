@@ -1,7 +1,9 @@
 package org.setu.baristafinder
 
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -22,9 +24,12 @@ private val FIT_PADDING_PX = 100
 class MapListActivity : AppCompatActivity() {
     private lateinit var mapView: MapView
 
+    private lateinit var editButton: Button
     private lateinit var txtName: TextView
     private lateinit var txtInfo: TextView // may be updated with real desc (not address) later
     private lateinit var imgPlace: ImageView
+
+    private var currentBaristaId: Long = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +37,7 @@ class MapListActivity : AppCompatActivity() {
 
         // Initialise views
         mapView = findViewById(R.id.mapList)
+        editButton = findViewById(R.id.map_editBarista)
         txtName = findViewById(R.id.mapNameText)
         txtInfo = findViewById(R.id.mapInfoText)
         imgPlace = findViewById(R.id.mapImageView)
@@ -42,6 +48,14 @@ class MapListActivity : AppCompatActivity() {
 
         // Show map attribution
         mapView.overlays.add(CopyrightOverlay(this))
+
+        editButton.setOnClickListener { // initialise editing
+            val intent =
+                Intent(this, AddEditActivity::class.java)
+            intent.putExtra("id", currentBaristaId)
+
+            startActivity(intent)
+        }
 
         // Load placemarks
         loadMarkers()
@@ -84,6 +98,8 @@ class MapListActivity : AppCompatActivity() {
             marker.setOnMarkerClickListener { clickedMarker, _ ->
 
                 displayPlace(barista)
+                currentBaristaId = barista.id
+                editButton.isEnabled = true
                 // Return true to consume the click
                 true
             }
