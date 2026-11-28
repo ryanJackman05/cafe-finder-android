@@ -57,11 +57,13 @@ class MapListActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Load placemarks
-        loadMarkers()
+        // Markers are loaded in onResume, which also runs straight after onCreate
     }
 
     private fun loadMarkers() {
+
+        // Remove markers from a previous load, keeping other overlays (e.g. copyright)
+        mapView.overlays.removeAll { it is Marker }
 
         val baristas = AppData.baristaStore.findAll()
 
@@ -117,8 +119,13 @@ class MapListActivity : AppCompatActivity() {
         } else {
 
             val box = BoundingBox.fromGeoPointsSafe(points) // method suggested by Claude AI
-            mapView.addOnFirstLayoutListener { _, _, _, _, _ -> // _ unused parameter placeholder
+            if (mapView.isLayoutOccurred) {
+                // Returning to the screen: the map already has a size, so fit now
                 mapView.zoomToBoundingBox(box, false, FIT_PADDING_PX)
+            } else {
+                mapView.addOnFirstLayoutListener { _, _, _, _, _ -> // _ unused parameter placeholder
+                    mapView.zoomToBoundingBox(box, false, FIT_PADDING_PX)
+                }
             }
         }
 
@@ -139,9 +146,21 @@ class MapListActivity : AppCompatActivity() {
         }
     }
 
+    private fun clearSelection() {
+        currentBaristaId = -1
+        editButton.isEnabled = false
+        txtName.text = "Select a barista"
+        txtInfo.text = ""
+        imgPlace.setImageDrawable(null)
+    }
+
     override fun onResume() {
         super.onResume()
         mapView.onResume()
+
+        // The list may have changed while away (edit/delete), so start fresh
+        clearSelection()
+        loadMarkers()
     }
 
     override fun onPause() {
