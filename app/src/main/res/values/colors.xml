@@ -10,4 +10,8 @@
     <color name="p_tone_2">#A54D27</color>
     <color name="p_tone_3">#65371F</color>
 
+    <!-- disabled controls -->
+    <color name="p_disabled">#B5B0A8</color>
+    <color name="p_disabled_text">#6E675E</color>
+
 </resources>

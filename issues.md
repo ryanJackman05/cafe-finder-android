@@ -70,4 +70,9 @@
 ```
 
 - Adding bad coordinates will close the create menu before showing the message. It should stay open, or remember the edit fields' values.
-- Map screen crashes app / needs adding
+- Nav bar / return buttons call startActivity every time, so a new instance of each Activity is stacked on the back stack instead of reusing the existing one (default "standard" launch mode).
+    - Effects: extra memory per instance (MapListActivity's MapView is heavy), back button walks through every screen visited, older stacked copies can show stale data.
+    - ListActivity's return button also starts a new MainActivity instead of calling finish().
+    - Possible fixes: FLAG_ACTIVITY_REORDER_TO_FRONT on nav intents; or keep MainActivity as root (CLEAR_TOP | SINGLE_TOP to go home, finish() when switching screens / returning); or long-term, a single Activity with fragments for the bottom nav.
+    - AddEditActivity is fine as a new instance, as long as it finish()es on save/cancel.
+    - Check with: adb shell dumpsys activity activities | grep baristafinder

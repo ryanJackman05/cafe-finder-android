@@ -129,7 +129,7 @@ class AddEditActivity : AppCompatActivity() {
 
                 R.id.m_viewMap -> {
                     startActivity(
-                        Intent(this, MapViewActivity::class.java)
+                        Intent(this, MapListActivity::class.java)
                     )
                     true
                 }
