@@ -7,6 +7,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.BoundingBox
@@ -104,6 +105,40 @@ class MapListActivity : AppCompatActivity() {
                 editButton.isEnabled = true
                 // Return true to consume the click
                 true
+            }
+
+            val bottomNavigation =
+                findViewById<BottomNavigationView>(
+                    R.id.mapNavBar
+                )
+
+            bottomNavigation.setOnItemSelectedListener { item ->
+
+                when (item.itemId) {
+
+                    R.id.m_viewSaved -> {
+                        startActivity(
+                            Intent(this, ListActivity::class.java)
+                        )
+                        true
+                    }
+
+                    R.id.m_addNew -> {
+                        startActivity(
+                            Intent(this, AddEditActivity::class.java)
+                        )
+                        true
+                    }
+
+                    R.id.m_viewMap -> {
+                        startActivity(
+                            Intent(this, MainActivity::class.java)
+                        )
+                        true
+                    }
+
+                    else -> false
+                }
             }
 
             mapView.overlays.add(marker)
