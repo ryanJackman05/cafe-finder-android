@@ -1,13 +1,7 @@
 package org.setu.baristafinder.views.barista
 
-import org.setu.baristafinder.views.editlocation.MapPickerActivity
-import org.setu.baristafinder.views.map.MapListActivity
-import org.setu.baristafinder.views.baristalist.ListActivity
-import org.setu.baristafinder.views.home.MainActivity
-import org.setu.baristafinder.main.AppData
 import org.setu.baristafinder.R
 
-import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
@@ -15,13 +9,14 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import org.osmdroid.util.GeoPoint
 import org.setu.baristafinder.models.BaristaModel
 
+// View for the add/edit screen: sets up the controls and defers all decisions to AddEditPresenter
 class AddEditActivity : AppCompatActivity() {
+
+    private lateinit var presenter: AddEditPresenter
 
     // 1-to-1 fields with add_edit
     private lateinit var nameInput: EditText
@@ -29,12 +24,6 @@ class AddEditActivity : AppCompatActivity() {
     private lateinit var xInput: EditText
     private lateinit var yInput: EditText
     private lateinit var imagePreview: ImageView
-    private var selectedImageUri: Uri? = null;
-
-    private var selectedLatitude: Double? = null;
-    private var selectedLongitude: Double? = null;
-
-    private var editingId: Long? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,62 +42,25 @@ class AddEditActivity : AppCompatActivity() {
         yInput =
             findViewById(R.id.yInput)
 
-        val saveButton =
-            findViewById<Button>(R.id.saveButton)
-
-        val cancelButton =
-            findViewById<Button>(R.id.cancelButton)
-
         imagePreview = findViewById(R.id.imageView)
-        val imagePicker =
-            registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
-                if (uri != null) {
-                    // Keep access to the document URI for later use, when supported.
-                    try {
-                        contentResolver.takePersistableUriPermission(
-                            uri,
-                            android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
-                        )
-                    } catch (_: SecurityException) {
-                        // Some providers may not grant persistable access.
-                    }
 
-                    selectedImageUri = uri
-                    imagePreview.setImageURI(uri)
-                }
-            }
+        // created after the fields are mapped, since it may call showBarista straight away when editing
+        presenter = AddEditPresenter(this)
 
         findViewById<Button>(R.id.imageButton).setOnClickListener {
-            imagePicker.launch(arrayOf("image/*"))
+            presenter.doSelectImage()
         }
 
-        val mapPicker =
-            registerForActivityResult(
-                ActivityResultContracts.StartActivityForResult()
-            ) { result ->
-                if (result.resultCode == RESULT_OK) {
-                    val data = result.data ?: return@registerForActivityResult
-                    selectedLatitude = data.getDoubleExtra("latitude", 0.0)
-                    selectedLongitude = data.getDoubleExtra("longitude", 0.0)
-
-                    selectedLatitude?.let {
-                        xInput.setText(it.toString())
-                    }
-
-                    selectedLongitude?.let {
-                        yInput.setText(it.toString())
-                    }
-                }
-            }
-
         findViewById<Button>(R.id.buttonLoc).setOnClickListener {
-            val intent = Intent(this, MapPickerActivity::class.java)
-            val b: BaristaModel? = AppData.baristaStore.findOne(editingId?:-1);
-            if(b != null){
-                intent.putExtra("latitude", b.x)
-                intent.putExtra("longitude", b.y)
-            }
-            mapPicker.launch(intent)
+            presenter.doSetLocation()
+        }
+
+        findViewById<Button>(R.id.saveButton).setOnClickListener {
+            saveMark()
+        }
+
+        findViewById<Button>(R.id.cancelButton).setOnClickListener {
+            presenter.doCancel()
         }
 
         val bottomNavigation =
@@ -121,23 +73,17 @@ class AddEditActivity : AppCompatActivity() {
             when (item.itemId) {
 
                 R.id.m_viewSaved -> {
-                    startActivity(
-                        Intent(this, ListActivity::class.java)
-                    )
+                    presenter.doShowList()
                     true
                 }
 
                 R.id.m_addNew -> {
-                    startActivity(
-                        Intent(this, MainActivity::class.java)
-                    )
+                    presenter.doAddNew()
                     true
                 }
 
                 R.id.m_viewMap -> {
-                    startActivity(
-                        Intent(this, MapListActivity::class.java)
-                    )
+                    presenter.doShowMap()
                     true
                 }
 
@@ -145,58 +91,10 @@ class AddEditActivity : AppCompatActivity() {
             }
         }
 
-        // editing only works if loadExistingMark has all the fields, so it's called after the view mapping
-        editingId =
-            intent.getLongExtra("id", -1L) // get the added id variable (look at [ListActivity.editBarista])
-                .takeIf { it != -1L }
-
-        if (editingId != null) {
-
-            findViewById<TextView>(R.id.formTitle)
-                .text = "Edit Mark"
-
-            loadExistingMark(editingId!!)
-        }
-
-        saveButton.setOnClickListener {
-            saveMark()
-        }
-
-        cancelButton.setOnClickListener {
-            finish()
-        }
+        // editing parameters now handled by Presenter
     }
 
-    private fun loadExistingMark(id: Long) {
-
-        val mark =
-            AppData.baristaStore.findOne(id)
-
-        if (mark == null) {
-
-            Toast.makeText(
-                this,
-                "Mark not found",
-                Toast.LENGTH_SHORT
-            ).show()
-
-            finish()
-            return
-        }
-
-        nameInput.setText(mark.name)
-        addressInput.setText(mark.address)
-        xInput.setText(mark.x.toString())
-        yInput.setText(mark.y.toString())
-        selectedImageUri = mark.imageUri?.let { Uri.parse(it) }
-
-        if (selectedImageUri != null) {
-            imagePreview.setImageURI(selectedImageUri)
-        } else {
-            imagePreview.setImageResource(android.R.drawable.ic_menu_gallery)
-        }
-    }
-
+    // input checks stay in the view, presenter controls them
     private fun saveMark() {
 
         val name =
@@ -205,7 +103,7 @@ class AddEditActivity : AppCompatActivity() {
         val address =
             addressInput.text.toString().trim()
 
-        if (title.isEmpty()) {
+        if (name.isEmpty()) {
             nameInput.error = "Title is required"
             return
         }
@@ -226,51 +124,46 @@ class AddEditActivity : AppCompatActivity() {
             return
         }
 
-        if (editingId == null) {
-            try{ // to catch failed validate() calls from the barista store
-                val mark = BaristaModel(
-                    name = name,
-                    address = address,
-                    x = x,
-                    y = y,
-                    imageUri = selectedImageUri?.toString()
-                )
+        presenter.doAddOrSave(name, address, x, y) // report back to presenter with data
+    }
 
-                AppData.baristaStore.create(mark)
+    // Presenter-called Methods \/\/\/
+    // called if activity startes in edit mode
+    fun showEditMode() {
+        findViewById<TextView>(R.id.formTitle)
+            .text = "Edit Mark"
+    }
 
-                Toast.makeText(
-                    this,
-                    "Mark created",
-                    Toast.LENGTH_SHORT
-                ).show()
-            } catch (e: IllegalArgumentException) {
-                android.widget.Toast.makeText(
-                    this,
-                    e.message ?: "Please check the entered values.",
-                    android.widget.Toast.LENGTH_LONG
-                ).show()
-            }
+    // show a specific barista's data (loadExistingMark)
+    fun showBarista(barista: BaristaModel) {
+        nameInput.setText(barista.name)
+        addressInput.setText(barista.address)
+        xInput.setText(barista.x.toString())
+        yInput.setText(barista.y.toString())
 
+        val imageUri = barista.imageUri?.let { Uri.parse(it) }
+        if (imageUri != null) {
+            imagePreview.setImageURI(imageUri)
         } else {
-
-            val mark = BaristaModel(
-                id = editingId!!,
-                name = name,
-                address = address,
-                x = x,
-                y = y,
-                imageUri = selectedImageUri?.toString()
-            )
-
-            AppData.baristaStore.update(mark)
-
-            Toast.makeText(
-                this,
-                "Mark updated",
-                Toast.LENGTH_SHORT
-            ).show()
+            imagePreview.setImageResource(android.R.drawable.ic_menu_gallery)
         }
+    }
 
-        finish()
+    // updates variables after their sub-activities are finished
+    fun updateImage(uri: Uri) {
+        imagePreview.setImageURI(uri)
+    }
+    fun showLocation(latitude: Double, longitude: Double) {
+        xInput.setText(latitude.toString())
+        yInput.setText(longitude.toString())
+    }
+
+    // message
+    fun showMessage(message: String, long: Boolean = false) {
+        Toast.makeText(
+            this,
+            message,
+            if (long) Toast.LENGTH_LONG else Toast.LENGTH_SHORT
+        ).show()
     }
 }
