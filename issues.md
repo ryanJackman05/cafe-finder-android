@@ -76,3 +76,14 @@
     - Possible fixes: FLAG_ACTIVITY_REORDER_TO_FRONT on nav intents; or keep MainActivity as root (CLEAR_TOP | SINGLE_TOP to go home, finish() when switching screens / returning); or long-term, a single Activity with fragments for the bottom nav.
     - AddEditActivity is fine as a new instance, as long as it finish()es on save/cancel.
     - Check with: adb shell dumpsys activity activities | grep baristafinder
+- Leaving AddEditActivity through the nav bar doesn't finish() it, so the open form stays on the back stack and can save stale data when Back returns to it. (Not an activity-result conflict: the image/map launchers only deliver to AddEditActivity, and the nav bar can't be used while a picker is open.)
+    - Edit A -> nav to Saved -> delete A -> Back -> Save: store.update() returns false (A no longer exists) but the result is ignored, so it still shows "Mark updated" and the edits are silently lost.
+    - Edit A -> nav to Saved -> open A again, change and save -> Back to the first form -> Save: the older values overwrite the newer save.
+    - Possible fixes: finish() AddEditActivity when a nav item is used (optionally confirm discarding unsaved changes); check update()'s return value and show an error instead of "Mark updated"; reload the barista in onResume to detect deletion.
+- Updating a barista has no try/catch (AddEditPresenter.doAddOrSave), unlike create. BaristaModel.validate() throws IllegalArgumentException, so an out-of-range latitude/longitude on an edit crashes the app. update()'s Boolean result is also ignored, so "Mark updated" is shown even when nothing was saved (see the back stack item above).
+- The location picker ignores the coordinates currently in the form. AddEditPresenter.doSetLocation() only passes the barista's saved x/y from the store when editing, and nothing when adding (MapPickerPresenter then uses its default 52.245954, -7.139539). Picked or typed X/Y values are never sent.
+    - Reopening the picker after picking a spot opens it back at the saved position (edit) or the default (add), not the spot just picked.
+    - The "Selected location" marker starts on that opening point, and Confirm returns it immediately, so reopening the picker and pressing Confirm without tapping overwrites the picked X/Y with the saved/default coordinates.
+    - Possible fix: the view passes the current X/Y field values to doSetLocation(); use them if they parse as valid numbers, otherwise fall back to the saved position, then the default.
+- The list search is cleared whenever the list reloads: ListPresenter.loadBaristas() (onResume, after delete, after creating sample data) always shows findAll(), but the text stays in the search box, so the box and the list no longer match.
+    - Possible fix: the presenter remembers the last search text and loadBaristas() reapplies it (or calls doSearch with the current text).

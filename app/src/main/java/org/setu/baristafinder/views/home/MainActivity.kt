@@ -1,15 +1,18 @@
-package org.setu.baristafinder
+package org.setu.baristafinder.views.home
+
+import org.setu.baristafinder.R
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.widget.Button
-import android.content.Intent
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
+// View for the home screen: sets up the buttons and defers all decisions to MainPresenter
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var presenter: MainPresenter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,6 +23,8 @@ class MainActivity : AppCompatActivity() {
             insets
         } // applies insets to the main view by the system's bottom and top navigation
 
+        presenter = MainPresenter(this)
+
         val viewMarksButton =
             findViewById<Button>(R.id.savedListButton)
 
@@ -27,15 +32,11 @@ class MainActivity : AppCompatActivity() {
             findViewById<Button>(R.id.addButton)
 
         viewMarksButton.setOnClickListener {
-            startActivity(
-                Intent(this, ListActivity::class.java)
-            )
+            presenter.doOpenList()
         }
 
         addMarkButton.setOnClickListener {
-            startActivity(
-                Intent(this, AddEditActivity::class.java)
-            )
+            presenter.doOpenAdd()
         }
 
         val bottomNavigation =
@@ -48,30 +49,22 @@ class MainActivity : AppCompatActivity() {
             when (item.itemId) {
 
                 R.id.m_viewSaved -> {
-                    startActivity(
-                        Intent(this, ListActivity::class.java)
-                    )
+                    presenter.doOpenList()
                     true
                 }
 
                 R.id.m_addNew -> {
-                    startActivity(
-                        Intent(this, AddEditActivity::class.java)
-                    )
+                    presenter.doOpenAdd()
                     true
                 }
 
                 R.id.m_viewMap -> {
-                    startActivity(
-                        Intent(this, MapListActivity::class.java)
-                    )
+                    presenter.doOpenMap()
                     true
                 }
 
                 else -> false
             }
         }
-
-        AppData.initialize(this)
     }
 }

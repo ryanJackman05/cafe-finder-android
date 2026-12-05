@@ -1,6 +1,7 @@
-package org.setu.baristafinder
+package org.setu.baristafinder.views.editlocation
 
-import android.app.Activity
+import org.setu.baristafinder.R
+
 import android.os.Bundle
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
@@ -11,10 +12,14 @@ import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.osmdroid.views.overlay.Marker
+import org.setu.baristafinder.models.BaristaModel
 
+// View for the location picker: owns the MapView and defers all decisions to MapPickerPresenter
+// MapPickerPresenter was not super necessary, but was done anyway for brevity and to keep Activity format consistent.
 class MapPickerActivity : AppCompatActivity() {
+    private lateinit var presenter: MapPickerPresenter
+
     private lateinit var map: MapView
-    private var selectedPoint: GeoPoint? = null
     private var marker: Marker? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,41 +32,34 @@ class MapPickerActivity : AppCompatActivity() {
         map.setTileSource(TileSourceFactory.MAPNIK)
         map.setMultiTouchControls(true)
 
-        val lat = intent.getDoubleExtra("latitude", 52.245954)
-        val lon = intent.getDoubleExtra("longitude", -7.139539)
-        val start = GeoPoint(lat, lon)
+        // created after the map is set up, since it positions the map straight away
+        presenter = MapPickerPresenter(this)
 
-        map.controller.setZoom(18.0)
-        map.controller.setCenter(start)
-        setSelectedPoint(start)
-        showExistingMarkers()
         val receiver = object : MapEventsReceiver {
             override fun singleTapConfirmedHelper(point: GeoPoint): Boolean {
-                setSelectedPoint(point)
+                presenter.doSelectPoint(point)
                 return true
             }
 
             override fun longPressHelper(point: GeoPoint): Boolean {
-                setSelectedPoint(point)
+                presenter.doSelectPoint(point)
                 return true
             }
         }
         map.overlays.add(MapEventsOverlay(receiver))
 
         findViewById<Button>(R.id.confirmLocationButton).setOnClickListener {
-            val point = selectedPoint ?: return@setOnClickListener
-            val result = intent
-                .putExtra("latitude", point.latitude)
-                .putExtra("longitude", point.longitude)
-
-            setResult(Activity.RESULT_OK, result)
-            finish()
+            presenter.doConfirmLocation()
         }
     }
 
-    private fun setSelectedPoint(point: GeoPoint) {
-        selectedPoint = point
+    // methods the presenter calls to update the screen
+    fun centreOn(point: GeoPoint) {
+        map.controller.setZoom(18.0)
+        map.controller.setCenter(point)
+    }
 
+    fun showSelectedPoint(point: GeoPoint) {
         if (marker == null) {
             marker = Marker(map).apply {
                 setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
@@ -74,29 +72,17 @@ class MapPickerActivity : AppCompatActivity() {
         map.invalidate()
     }
 
-    override fun onResume() {
-        super.onResume()
-        map.onResume()
-    }
-
-    override fun onPause() {
-        map.onPause()
-        super.onPause()
-    }
-
-    private fun showExistingMarkers() {
-        val placemarks = AppData.baristaStore.findAll()
-
-        placemarks.forEach { placemark ->
+    fun showExistingMarkers(baristas: List<BaristaModel>) {
+        baristas.forEach { barista ->
             val point = GeoPoint(
-                placemark.x, // latitude
-                placemark.y  // longitude
+                barista.x, // latitude
+                barista.y  // longitude
             )
 
             val marker = Marker(map).apply {
                 position = point
-                title = placemark.name
-                snippet = placemark.address
+                title = barista.name
+                snippet = barista.address
                 setAnchor(
                     Marker.ANCHOR_CENTER,
                     Marker.ANCHOR_BOTTOM
@@ -107,5 +93,17 @@ class MapPickerActivity : AppCompatActivity() {
         }
 
         map.invalidate()
+    }
+
+    // map lifecycle
+
+    override fun onResume() {
+        super.onResume()
+        map.onResume()
+    }
+
+    override fun onPause() {
+        map.onPause()
+        super.onPause()
     }
 }

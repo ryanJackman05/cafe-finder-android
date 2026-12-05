@@ -1,5 +1,6 @@
 package org.setu.baristafinder.models
 
+
 data class BaristaModel(
     var id:  Long = 0L,
     var name: String = "",
