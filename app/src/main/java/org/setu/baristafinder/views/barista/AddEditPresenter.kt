@@ -86,15 +86,15 @@ class AddEditPresenter(private val view: AddEditActivity) { // initialised by Ad
     }
 
     // bottom navigation launchers
-    fun doShowList() {
+    fun doOpenList() {
         view.startActivity(Intent(view, ListActivity::class.java))
     }
 
-    fun doAddNew() {
+    fun doOpenAdd() {
         view.startActivity(Intent(view, MainActivity::class.java))
     }
 
-    fun doShowMap() {
+    fun doOpenMap() {
         view.startActivity(Intent(view, MapListActivity::class.java))
     }
 

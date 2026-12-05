@@ -76,3 +76,7 @@
     - Possible fixes: FLAG_ACTIVITY_REORDER_TO_FRONT on nav intents; or keep MainActivity as root (CLEAR_TOP | SINGLE_TOP to go home, finish() when switching screens / returning); or long-term, a single Activity with fragments for the bottom nav.
     - AddEditActivity is fine as a new instance, as long as it finish()es on save/cancel.
     - Check with: adb shell dumpsys activity activities | grep baristafinder
+- Leaving AddEditActivity through the nav bar doesn't finish() it, so the open form stays on the back stack and can save stale data when Back returns to it. (Not an activity-result conflict: the image/map launchers only deliver to AddEditActivity, and the nav bar can't be used while a picker is open.)
+    - Edit A -> nav to Saved -> delete A -> Back -> Save: store.update() returns false (A no longer exists) but the result is ignored, so it still shows "Mark updated" and the edits are silently lost.
+    - Edit A -> nav to Saved -> open A again, change and save -> Back to the first form -> Save: the older values overwrite the newer save.
+    - Possible fixes: finish() AddEditActivity when a nav item is used (optionally confirm discarding unsaved changes); check update()'s return value and show an error instead of "Mark updated"; reload the barista in onResume to detect deletion.

@@ -73,17 +73,17 @@ class AddEditActivity : AppCompatActivity() {
             when (item.itemId) {
 
                 R.id.m_viewSaved -> {
-                    presenter.doShowList()
+                    presenter.doOpenList()
                     true
                 }
 
                 R.id.m_addNew -> {
-                    presenter.doAddNew()
+                    presenter.doOpenAdd()
                     true
                 }
 
                 R.id.m_viewMap -> {
-                    presenter.doShowMap()
+                    presenter.doOpenMap()
                     true
                 }
 
