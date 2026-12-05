@@ -1,5 +1,9 @@
 package org.setu.baristafinder
 
+import org.setu.baristafinder.views.barista.AddEditActivity
+import org.setu.baristafinder.views.baristalist.ListActivity
+import org.setu.baristafinder.views.home.MainActivity
+
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button

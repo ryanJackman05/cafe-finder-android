@@ -1,4 +1,6 @@
-package org.setu.baristafinder
+package org.setu.baristafinder.views.baristalist
+
+import org.setu.baristafinder.R
 
 import android.net.Uri
 import android.view.LayoutInflater

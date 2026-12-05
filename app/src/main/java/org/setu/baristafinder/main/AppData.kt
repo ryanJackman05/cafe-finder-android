@@ -1,4 +1,5 @@
-package org.setu.baristafinder
+package org.setu.baristafinder.main
+
 
 import android.content.Context
 import org.setu.baristafinder.models.BaristaStore

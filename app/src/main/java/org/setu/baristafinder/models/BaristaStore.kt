@@ -1,5 +1,6 @@
 package org.setu.baristafinder.models
 
+
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
 import java.io.File

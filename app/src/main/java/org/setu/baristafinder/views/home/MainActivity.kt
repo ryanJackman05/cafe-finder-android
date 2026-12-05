@@ -1,4 +1,10 @@
-package org.setu.baristafinder
+package org.setu.baristafinder.views.home
+
+import org.setu.baristafinder.views.map.MapListActivity
+import org.setu.baristafinder.views.barista.AddEditActivity
+import org.setu.baristafinder.views.baristalist.ListActivity
+import org.setu.baristafinder.main.AppData
+import org.setu.baristafinder.R
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge

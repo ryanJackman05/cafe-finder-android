@@ -1,4 +1,6 @@
-package org.setu.baristafinder
+package org.setu.baristafinder.helpers
+
+import org.setu.baristafinder.R
 
 import android.content.Context
 import android.app.Dialog

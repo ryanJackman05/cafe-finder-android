@@ -1,4 +1,11 @@
-package org.setu.baristafinder
+package org.setu.baristafinder.views.baristalist
+
+import org.setu.baristafinder.views.map.MapListActivity
+import org.setu.baristafinder.views.barista.AddEditActivity
+import org.setu.baristafinder.views.home.MainActivity
+import org.setu.baristafinder.helpers.ConfirmDialog
+import org.setu.baristafinder.main.AppData
+import org.setu.baristafinder.R
 
 import android.content.Intent
 import android.os.Bundle

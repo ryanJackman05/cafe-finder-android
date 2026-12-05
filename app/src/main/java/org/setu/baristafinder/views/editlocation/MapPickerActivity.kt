@@ -1,4 +1,7 @@
-package org.setu.baristafinder
+package org.setu.baristafinder.views.editlocation
+
+import org.setu.baristafinder.main.AppData
+import org.setu.baristafinder.R
 
 import android.app.Activity
 import android.os.Bundle
