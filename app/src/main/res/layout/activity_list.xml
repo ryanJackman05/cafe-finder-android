@@ -14,7 +14,7 @@
             android:id="@+id/marksTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Saved Baristas"
+            android:text="@string/list_title"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -28,7 +28,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:paddingRight="5dp"
-                android:text="Search by\n Name:"
+                android:text="@string/list_search_label"
                 android:textAlignment="textEnd" />
 
             <EditText
@@ -36,7 +36,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ems="10"
-                android:hint="Barista Name"
+                android:hint="@string/hint_search_name"
                 android:inputType="text" />
         </LinearLayout>
 
@@ -50,13 +50,13 @@
             android:id="@+id/returnButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Back" />
+            android:text="@string/button_back" />
 
         <Button
             android:id="@+id/createButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Create cafes quickly" />
+            android:text="@string/button_create_samples" />
     </LinearLayout>
 
     <include layout="@layout/nav_bar" />

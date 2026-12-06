@@ -24,7 +24,7 @@
         app:backgroundTint="@color/map_edit_button_bg"
         android:layout_marginLeft="8dp"
         android:layout_marginTop="8dp"
-        android:text="Edit Barista"
+        android:text="@string/button_edit_barista"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -38,7 +38,7 @@
             android:id="@+id/mapNameText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Select a Barista"
+            android:text="@string/map_select_prompt"
             android:textSize="24sp"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toLeftOf="@id/mapImageView"

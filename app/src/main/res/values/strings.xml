@@ -1,3 +1,50 @@
 <resources>
     <string name="app_name">baristaFinder</string>
+
+    <!-- Navigation (bottom bar + home buttons) -->
+    <string name="nav_saved">Saved</string>
+    <string name="nav_add_new">Add New</string>
+    <string name="nav_map">Map</string>
+
+    <!-- Home -->
+    <string name="home_title">Barista Finder</string>
+    <string name="home_search">Search</string>
+    <string name="home_profile">Profile</string>
+
+    <!-- Add / Edit -->
+    <string name="add_edit_title_add">Add Mark</string>
+    <string name="hint_name">Title</string>
+    <string name="hint_address">Address</string>
+    <string name="hint_x">X coordinate</string>
+    <string name="hint_y">Y coordinate</string>
+    <string name="button_set_location">Set Location</string>
+    <string name="button_choose_thumbnail">Choose Thumbnail</string>
+    <string name="button_save">Save</string>
+    <string name="button_cancel">Cancel</string>
+
+    <!-- Saved list -->
+    <string name="list_title">Saved Baristas</string>
+    <string name="list_search_label">Search by\n Name:</string>
+    <string name="hint_search_name">Barista Name</string>
+    <string name="button_back">Back</string>
+    <string name="button_create_samples">Create cafes quickly</string>
+
+    <!-- Map picker -->
+    <string name="button_use_location">Use This Location</string>
+
+    <!-- Map list -->
+    <string name="button_edit_barista">Edit Barista</string>
+    <string name="map_select_prompt">Select a Barista</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System default</string>
+    <string name="button_clear_all">Clear all saved Baristas</string>
+    <string name="clear_all_dialog_header">Clear All Baristas</string>
+    <string name="clear_all_dialog_text">Delete every saved barista? This can\'t be undone.</string>
+    <string name="clear_all_confirm">Clear all</string>
+    <string name="clear_all_done">All saved baristas cleared</string>
 </resources>

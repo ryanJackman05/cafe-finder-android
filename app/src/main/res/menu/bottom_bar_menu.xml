@@ -3,13 +3,13 @@
     <item
         android:id="@+id/m_viewSaved"
         android:icon="@android:drawable/btn_star"
-        android:title="Saved" />
+        android:title="@string/nav_saved" />
     <item
         android:id="@+id/m_addNew"
-        android:title="Add New"
+        android:title="@string/nav_add_new"
         android:icon="@android:drawable/ic_menu_add" />
     <item
         android:id="@+id/m_viewMap"
-        android:title="Map"
+        android:title="@string/nav_map"
         android:icon="@android:drawable/ic_dialog_map" />
 </menu>
