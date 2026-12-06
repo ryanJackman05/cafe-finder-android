@@ -31,6 +31,11 @@
 
     <!-- Map picker -->
     <string name="button_use_location">Use This Location</string>
+    <string name="button_use_my_location">Use My Location</string>
+    <string name="my_location_title">You are here</string>
+    <string name="location_permission_needed">Location permission is needed to use your location</string>
+    <string name="location_finding">Still finding your location…</string>
+    <string name="location_off">Location is turned off</string>
 
     <!-- Map list -->
     <string name="button_edit_barista">Edit Barista</string>
