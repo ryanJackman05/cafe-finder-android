@@ -21,75 +21,92 @@
         app:titleTextAppearance="@style/TextAppearance.BaristaFinder.TopBarTitle"
         app:titleTextColor="@color/p_dark" />
 
-    <!-- suggestion card (left) + large Add button (right) -->
+    <!-- suggestion card (left) + large Add button (right), with the distance line underneath both -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:padding="16dp">
 
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/suggestionCard"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="12dp"
-            android:layout_weight="3">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/suggestionCard"
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:padding="12dp">
+                android:layout_marginEnd="12dp"
+                android:layout_weight="3">
 
-                <TextView
-                    android:id="@+id/suggestionLabel"
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    tools:text="@string/home_suggestion_label" />
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="12dp">
 
-                <ImageView
-                    android:id="@+id/suggestionImage"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_weight="1"
-                    android:contentDescription="@string/home_suggestion_image"
-                    android:scaleType="centerCrop" />
+                    <TextView
+                        android:id="@+id/suggestionLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        tools:text="@string/home_suggestion_label" />
 
-                <TextView
-                    android:id="@+id/suggestionName"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textSize="22sp"
-                    android:textStyle="bold"
-                    tools:text="Tina's Cantina" />
+                    <ImageView
+                        android:id="@+id/suggestionImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_weight="1"
+                        android:contentDescription="@string/home_suggestion_image"
+                        android:scaleType="centerCrop" />
 
-                <TextView
-                    android:id="@+id/suggestionAddress"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textSize="14sp"
-                    tools:text="52 Foylewood Business Park" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    <TextView
+                        android:id="@+id/suggestionName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        tools:text="Tina's Cantina" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/homeAddButton"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="2"
-            android:text="@string/nav_add_new"
-            android:textSize="20sp"
-            app:cornerRadius="16dp"
-            app:icon="@drawable/ic_add"
-            app:iconGravity="textTop"
-            app:iconPadding="8dp"
-            app:iconSize="56dp" />
+                    <TextView
+                        android:id="@+id/suggestionAddress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textSize="14sp"
+                        tools:text="52 Foylewood Business Park" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/homeAddButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="2"
+                android:text="@string/nav_add_new"
+                android:textSize="20sp"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_add"
+                app:iconGravity="textTop"
+                app:iconPadding="8dp"
+                app:iconSize="56dp" />
+        </LinearLayout>
+
+        <!-- empty unless location is available and a barista is suggested -->
+        <TextView
+            android:id="@+id/suggestionDistance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="left"
+            android:textSize="14sp"
+            tools:text="350m from your location" />
     </LinearLayout>
 
     <include layout="@layout/nav_bar" />

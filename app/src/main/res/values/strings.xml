@@ -13,6 +13,7 @@
     <string name="home_empty_label">Welcome!</string>
     <string name="home_empty_title">No baristas yet</string>
     <string name="home_empty_text">Tap Add New to save your first barista.</string>
+    <string name="home_distance">%1$dm from your location</string>
 
     <!-- Add / Edit -->
     <string name="add_edit_title_add">Add Mark</string>

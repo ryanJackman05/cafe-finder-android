@@ -24,6 +24,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var suggestionImage: ImageView
     private lateinit var suggestionName: TextView
     private lateinit var suggestionAddress: TextView
+    private lateinit var suggestionDistance: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,6 +46,7 @@ class MainActivity : AppCompatActivity() {
         suggestionImage = findViewById(R.id.suggestionImage)
         suggestionName = findViewById(R.id.suggestionName)
         suggestionAddress = findViewById(R.id.suggestionAddress)
+        suggestionDistance = findViewById(R.id.suggestionDistance)
 
         // same action as the nav bar's Add button
         findViewById<Button>(R.id.homeAddButton).setOnClickListener {
@@ -98,6 +100,14 @@ class MainActivity : AppCompatActivity() {
         } else {
             suggestionImage.setImageResource(android.R.drawable.ic_menu_gallery)
         }
+    }
+
+    fun showDistance(metres: Int) {
+        suggestionDistance.text = getString(R.string.home_distance, metres)
+    }
+
+    fun clearDistance() {
+        suggestionDistance.text = ""
     }
 
     fun showNoBaristas() {
