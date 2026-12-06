@@ -37,6 +37,9 @@
             android:name=".views.map.MapListActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".views.settings.SettingsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

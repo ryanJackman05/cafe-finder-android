@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.widget.Button
+import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 // View for the home screen: sets up the buttons and defers all decisions to MainPresenter
@@ -24,6 +25,11 @@ class MainActivity : AppCompatActivity() {
         } // applies insets to the main view by the system's bottom and top navigation
 
         presenter = MainPresenter(this)
+
+        // settings icon on the left of the top bar
+        findViewById<MaterialToolbar>(R.id.topBar).setNavigationOnClickListener {
+            presenter.doOpenSettings()
+        }
 
         val viewMarksButton =
             findViewById<Button>(R.id.savedListButton)

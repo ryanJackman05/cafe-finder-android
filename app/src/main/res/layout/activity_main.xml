@@ -18,7 +18,7 @@
         app:navigationIconTint="@color/p_dark"
         app:title="@string/home_title"
         app:titleCentered="true"
-        app:titleTextAppearance="?attr/textAppearanceTitleLarge"
+        app:titleTextAppearance="@style/TextAppearance.BaristaFinder.TopBarTitle"
         app:titleTextColor="@color/p_dark" />
 
     <LinearLayout
