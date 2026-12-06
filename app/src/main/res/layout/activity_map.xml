@@ -11,10 +11,16 @@
         android:layout_weight="1" />
 
     <Button
+        android:id="@+id/myLocationButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/button_use_my_location" />
+
+    <Button
         android:id="@+id/confirmLocationButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Use This Location" />
+        android:text="@string/button_use_location" />
 
     <include
         layout="@layout/nav_bar"

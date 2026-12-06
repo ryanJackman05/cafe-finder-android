@@ -11,7 +11,7 @@
         android:id="@+id/titleText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="markTitle"
+        tools:text="markTitle"
         android:textSize="20sp"
         android:textStyle="bold" />
 
@@ -20,14 +20,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:maxLines="5"
-        android:text="address"
+        tools:text="address"
         android:textSize="16sp" />
 
     <TextView
         android:id="@+id/coordinatesText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="coord"
+        tools:text="coord"
         android:textSize="14sp" />
 
     <ImageView

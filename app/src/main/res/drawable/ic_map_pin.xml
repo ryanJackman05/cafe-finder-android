@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Map marker: single-colour version of the app icon with a pointer underneath.
+     Use with Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM (the triangle tip is the bottom edge). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="40dp"
+    android:viewportWidth="54.4"
+    android:viewportHeight="68">
+    <!-- shapes are drawn on the app icon's 108 canvas, shifted into this viewport -->
+    <group
+        android:translateX="-24.8"
+        android:translateY="-20">
+        <!-- steam (left) -->
+        <path
+            android:pathData="M43,39 c-3,-2.5 3,-4.5 0,-7 c-3,-2.5 3,-4.5 0,-7"
+            android:strokeColor="@color/p_tone_3"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round" />
+        <!-- steam (middle) -->
+        <path
+            android:pathData="M53,37 c-3,-2.5 3,-4.5 0,-7 c-3,-2.5 3,-4.5 0,-7"
+            android:strokeColor="@color/p_tone_3"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round" />
+        <!-- steam (right) -->
+        <path
+            android:pathData="M63,39 c-3,-2.5 3,-4.5 0,-7 c-3,-2.5 3,-4.5 0,-7"
+            android:strokeColor="@color/p_tone_3"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round" />
+        <!-- handle -->
+        <path
+            android:pathData="M63,52.5 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0"
+            android:strokeColor="@color/p_tone_3"
+            android:strokeWidth="3.6" />
+        <!-- cup, with the coffee cut out -->
+        <path
+            android:pathData="M35,43 a17,4 0 0,1 34,0 L66,62 Q65,70 57,70 H47 Q39,70 38,62 Z M38,43 a14,2.6 0 1,0 28,0 a14,2.6 0 1,0 -28,0 Z"
+            android:fillColor="@color/p_tone_3"
+            android:fillType="evenOdd" />
+        <!-- saucer -->
+        <path
+            android:pathData="M30,75 a22,3 0 1,0 44,0 a22,3 0 1,0 -44,0"
+            android:fillColor="@color/p_tone_3" />
+        <!-- pointer -->
+        <path
+            android:pathData="M46,80 L58,80 L52,88 Z"
+            android:fillColor="@color/p_tone_3" />
+    </group>
+</vector>

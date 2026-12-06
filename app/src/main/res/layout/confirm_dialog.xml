@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -9,7 +10,7 @@
         android:id="@+id/headerText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="TextView"
+        tools:text="TextView"
         android:textSize="24sp"
         android:textStyle="bold" />
 
@@ -17,7 +18,7 @@
         android:id="@+id/dialogText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="TextView" />
+        tools:text="TextView" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -29,7 +30,7 @@
             android:id="@+id/dialogCancelButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Button" />
+            tools:text="Button" />
 
         <Space
             android:layout_width="10dp"
@@ -39,6 +40,6 @@
             android:id="@+id/dialogConfirmButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Button" />
+            tools:text="Button" />
     </LinearLayout>
 </LinearLayout>

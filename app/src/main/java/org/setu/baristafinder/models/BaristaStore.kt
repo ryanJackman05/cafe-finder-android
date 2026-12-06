@@ -64,6 +64,12 @@ class BaristaStore (private val file: File) {
         }
     }
 
+    fun deleteAll() { // complete reset: empties the list and restarts ids from 1
+        baristas.clear()
+        lastId.set(0L)
+        save()
+    }
+
     fun delete(id: Long): Boolean {
         val foundBarista = findOne(id)
         return if (foundBarista != null) {
