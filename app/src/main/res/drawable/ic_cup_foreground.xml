@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Coffee cup foreground (adaptive icon, 108dp canvas; artwork kept inside the 66dp safe zone) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- steam (left) -->
+    <path
+        android:pathData="M43,39 c-3,-2.5 3,-4.5 0,-7 c-3,-2.5 3,-4.5 0,-7"
+        android:strokeColor="#E5D8BD"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round" />
+    <!-- steam (middle) -->
+    <path
+        android:pathData="M53,37 c-3,-2.5 3,-4.5 0,-7 c-3,-2.5 3,-4.5 0,-7"
+        android:strokeColor="#E5D8BD"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round" />
+    <!-- steam (right) -->
+    <path
+        android:pathData="M63,39 c-3,-2.5 3,-4.5 0,-7 c-3,-2.5 3,-4.5 0,-7"
+        android:strokeColor="#E5D8BD"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round" />
+    <!-- saucer -->
+    <path
+        android:pathData="M30,72 a22,4.5 0 1,0 44,0 a22,4.5 0 1,0 -44,0"
+        android:fillColor="#D4C4A3" />
+    <!-- handle -->
+    <path
+        android:pathData="M63,52.5 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0"
+        android:strokeColor="#E5D8BD"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round" />
+    <!-- cup body -->
+    <path
+        android:pathData="M35,43 H69 L66,62 Q65,70 57,70 H47 Q39,70 38,62 Z"
+        android:fillColor="#E5D8BD" />
+    <!-- rim -->
+    <path
+        android:pathData="M35,43 a17,4 0 1,0 34,0 a17,4 0 1,0 -34,0"
+        android:fillColor="#E5D8BD" />
+    <!-- coffee -->
+    <path
+        android:pathData="M38,43 a14,2.6 0 1,0 28,0 a14,2.6 0 1,0 -28,0"
+        android:fillColor="#65371F" />
+</vector>
