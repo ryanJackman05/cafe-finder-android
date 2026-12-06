@@ -121,6 +121,8 @@ class MapPickerActivity : AppCompatActivity() {
     }
 
     fun showExistingMarkers(baristas: List<BaristaModel>) {
+        val pinIcon = ContextCompat.getDrawable(this, R.drawable.ic_map_pin) // cup pin, shared by all markers
+
         baristas.forEach { barista ->
             val point = GeoPoint(
                 barista.x, // latitude
@@ -128,6 +130,7 @@ class MapPickerActivity : AppCompatActivity() {
             )
 
             val marker = Marker(map).apply {
+                icon = pinIcon
                 position = point
                 title = barista.name
                 snippet = barista.address

@@ -8,6 +8,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
@@ -96,9 +97,12 @@ class MapListActivity : AppCompatActivity() {
         // Remove markers from a previous load, keeping other overlays (e.g. copyright)
         mapView.overlays.removeAll { it is Marker }
 
+        val pinIcon = ContextCompat.getDrawable(this, R.drawable.ic_map_pin) // cup pin, shared by all markers
+
         baristas.forEach { barista ->
 
             val marker = Marker(mapView) //osm.Marker
+            marker.icon = pinIcon
 
             marker.position = GeoPoint(
                 barista.x,
