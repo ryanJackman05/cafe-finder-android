@@ -8,8 +8,11 @@
 
     <!-- Home -->
     <string name="home_title">Barista Finder</string>
-    <string name="home_search">Search</string>
-    <string name="home_profile">Profile</string>
+    <string name="home_suggestion_label">Why not try…</string>
+    <string name="home_suggestion_image">Photo of the suggested barista</string>
+    <string name="home_empty_label">Welcome!</string>
+    <string name="home_empty_title">No baristas yet</string>
+    <string name="home_empty_text">Tap Add New to save your first barista.</string>
 
     <!-- Add / Edit -->
     <string name="add_edit_title_add">Add Mark</string>

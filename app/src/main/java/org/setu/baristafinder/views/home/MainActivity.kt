@@ -2,18 +2,28 @@ package org.setu.baristafinder.views.home
 
 import org.setu.baristafinder.R
 
+import android.net.Uri
 import android.os.Bundle
+import android.view.View
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.widget.Button
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import org.setu.baristafinder.models.BaristaModel
 
-// View for the home screen: sets up the buttons and defers all decisions to MainPresenter
+// View for the home screen: shows a suggested barista and the Add button, deferring all decisions to MainPresenter
 class MainActivity : AppCompatActivity() {
 
     private lateinit var presenter: MainPresenter
+
+    private lateinit var suggestionLabel: TextView
+    private lateinit var suggestionImage: ImageView
+    private lateinit var suggestionName: TextView
+    private lateinit var suggestionAddress: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,17 +41,13 @@ class MainActivity : AppCompatActivity() {
             presenter.doOpenSettings()
         }
 
-        val viewMarksButton =
-            findViewById<Button>(R.id.savedListButton)
+        suggestionLabel = findViewById(R.id.suggestionLabel)
+        suggestionImage = findViewById(R.id.suggestionImage)
+        suggestionName = findViewById(R.id.suggestionName)
+        suggestionAddress = findViewById(R.id.suggestionAddress)
 
-        val addMarkButton =
-            findViewById<Button>(R.id.addButton)
-
-        viewMarksButton.setOnClickListener {
-            presenter.doOpenList()
-        }
-
-        addMarkButton.setOnClickListener {
+        // same action as the nav bar's Add button
+        findViewById<Button>(R.id.homeAddButton).setOnClickListener {
             presenter.doOpenAdd()
         }
 
@@ -72,5 +78,32 @@ class MainActivity : AppCompatActivity() {
                 else -> false
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        presenter.loadSuggestion()
+    }
+
+    // methods the presenter calls to update the screen
+
+    fun showSuggestion(barista: BaristaModel) {
+        suggestionLabel.text = getString(R.string.home_suggestion_label)
+        suggestionName.text = barista.name
+        suggestionAddress.text = barista.address
+        suggestionImage.visibility = View.VISIBLE
+
+        if (barista.imageUri != null) {
+            suggestionImage.setImageURI(Uri.parse(barista.imageUri))
+        } else {
+            suggestionImage.setImageResource(android.R.drawable.ic_menu_gallery)
+        }
+    }
+
+    fun showNoBaristas() {
+        suggestionLabel.text = getString(R.string.home_empty_label)
+        suggestionName.text = getString(R.string.home_empty_title)
+        suggestionAddress.text = getString(R.string.home_empty_text)
+        suggestionImage.visibility = View.GONE
     }
 }
